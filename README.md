@@ -1,132 +1,134 @@
-# عقاري — تطبيق العقارات (المرحلة الأولى)
+# Aqari — Real Estate Platform (Phase 1)
 
-مشروع واحد (monorepo) يحتوي على:
+Aqari (Arabic for "my property") is a verified real-estate marketplace for Mauritania: houses, apartments, villas, land and shops for sale or rent, with photos, videos and visit scheduling. The app interface is in Arabic (RTL).
 
-| المجلد | ماذا فيه | التقنية |
+This monorepo contains:
+
+| Folder | What it contains | Stack |
 |---|---|---|
-| `apps/mobile` | تطبيق الهاتف للزبائن والملاك والسماسرة (أندرويد + آيفون) | React Native + Expo SDK 58 + Expo Router |
-| `apps/web` | لوحة الإدارة + صفحة الموقع + صفحة الإعلان عند مشاركة الرابط | Next.js 16 + Tailwind |
-| `packages/shared` | الأنواع والثوابت (المدن، المقاطعات...) وقواعد التحقق المشتركة | TypeScript + Zod |
-| `supabase/migrations` | قاعدة البيانات وقواعد الأمان والتخزين | Supabase (PostgreSQL) |
+| `apps/mobile` | Mobile app for clients, owners and brokers (Android + iOS) | React Native + Expo SDK 58 + Expo Router |
+| `apps/web` | Admin dashboard, landing page, and public listing page for shared links | Next.js 16 + Tailwind |
+| `packages/shared` | Shared types, constants (cities, districts…) and validation rules | TypeScript + Zod |
+| `supabase/migrations` | Database schema, security policies and storage | Supabase (PostgreSQL) |
 
 ---
 
-## لقطات من الشاشات
+## Screenshots
 
-> صور توضيحية للواجهات ببيانات تجريبية.
+> Illustrative screens with sample data.
 
-### تطبيق الهاتف
+### Mobile app
 
 <p align="center">
-  <img src="docs/screenshots/mobile-search.png" width="260" alt="البحث والفلاتر" />
-  <img src="docs/screenshots/mobile-property.png" width="260" alt="صفحة العقار" />
-  <img src="docs/screenshots/mobile-appointments.png" width="260" alt="مواعيد الزيارة" />
+  <img src="docs/screenshots/mobile-search.png" width="260" alt="Search and filters" />
+  <img src="docs/screenshots/mobile-property.png" width="260" alt="Property details" />
+  <img src="docs/screenshots/mobile-appointments.png" width="260" alt="Visit appointments" />
 </p>
-<p align="center"><sub>البحث والفلاتر · صفحة العقار · مواعيد الزيارة</sub></p>
+<p align="center"><sub>Search &amp; filters · Property details · Visit appointments</sub></p>
 
-### لوحة الإدارة
+### Admin dashboard
 
-**لوحة القيادة**
+**Dashboard overview**
 
-![لوحة القيادة](docs/screenshots/admin-dashboard.png)
+![Dashboard overview](docs/screenshots/admin-dashboard.png)
 
-**الصفقات والعمولات** — الصفوف الحمراء صفقات تحتاج متابعة
+**Deals & commissions** — rows highlighted in red need follow-up
 
-![الصفقات والعمولات](docs/screenshots/admin-deals.png)
-
----
-
-## ما الذي يعمل الآن
-
-**تطبيق الهاتف**
-- الدخول برقم الهاتف وكود SMS (بدون كلمة سر)، ثم اختيار نوع الحساب: زبون، مالك، أو سمسار.
-- يستطيع الزائر تصفح العقارات بدون حساب، ويُطلب منه الدخول فقط عند المراسلة أو الحجز.
-- البحث والفلاتر: بيع أو كراء، نوع العقار، المدينة، المقاطعة، السعر، عدد الغرف، والعقارات الموثّقة فقط.
-- صفحة العقار: صور تُكبَّر، فيديو، كل التفاصيل، خريطة، معلومات المعلن وتقييمه، ومشاركة الرابط.
-- إضافة عقار:
-  - الحقول الإلزامية تتغير حسب النوع (منزل، شقة، فيلا، أرض، محل).
-  - 5 صور على الأقل، وحتى 3 فيديوهات.
-  - الموقع يُحدَّد بالـGPS أو بالضغط على الخريطة.
-  - يُحفظ الإعلان مسودة أو يُرسل للمراجعة.
-- رفع وثيقة الملكية أو الوكالة، وتوثيق الهوية (رقم NNI مع صورة البطاقة وسيلفي).
-- المالك يحدد أوقات الزيارة، والزبون يحجز موعداً. المالك يقبل أو يرفض أو يقترح وقتاً آخر، ثم يسجّل «تمت الزيارة» أو «لم يحضر»، وبعدها يقيّم كل طرف الآخر.
-- محادثة فورية داخل التطبيق مع إمكانية إرسال صور.
-- عند إغلاق الإعلان يُسأل المالك هل جاء الزبون عن طريق التطبيق، ويُسأل الزبائن الذين تواصلوا معه هل اشتروا أو استأجروا.
-
-**الحماية داخل قاعدة البيانات (لا يمكن تجاوزها من التطبيق)**
-- لا يُنشر أي إعلان إلا بعد موافقة المدير، والمعلن لا يستطيع أن يمنح نفسه شارة توثيق أو تمييزاً.
-- إذا استُعمل رقم الرسم العقاري نفسه في إعلان لشخص آخر، يُعلَّم الإعلانان ويعودان للمراجعة.
-- أرقام الهواتف وروابط واتساب تُخفى داخل الرسائل تلقائياً حتى يُؤكَّد الموعد.
-- رقم الهاتف يظهر لطرفي الموعد فقط بعد تأكيده.
-- الحجز يتطلب رقماً موثّقاً، والحد الأقصى 5 مواعيد مفتوحة للحساب الواحد، وذلك للحماية من الحجوزات الوهمية.
-- وثائق الهوية والملكية في تخزين خاص لا يراه إلا صاحبه والإدارة.
-
-**لوحة الإدارة (الويب)** على الرابط `/admin`
-- لوحة قيادة: ما ينتظر المراجعة، والإعلانات المكررة، والصفقات.
-- مراجعة الإعلان: الصور والفيديو والتفاصيل والوثائق، ثم القرار: نشر أو رفض مع ذكر السبب، أو تحديد مستوى التوثيق، أو تمييز الإعلان مدة معينة، أو أرشفته.
-- توثيق الهويات، مع تنبيه إذا كان الرقم الوطني مستعملاً في حساب آخر.
-- **الصفقات والعمولات**: تُلوَّن بالأحمر الصفقات التي قال المالك إنها تمت خارج التطبيق مع وجود دليل على أن الزبون جاء من التطبيق.
-- المستخدمون: تغيير الدور، وإيقاف الحساب.
-- صفحة عامة لكل إعلان `/p/<id>` تظهر بصورة الغلاف عند مشاركتها على واتساب.
+![Deals and commissions](docs/screenshots/admin-deals.png)
 
 ---
 
-## التشغيل خطوة بخطوة
+## Features
+
+**Mobile app**
+- Sign in with a phone number and SMS code (no password), then choose an account type: client, owner, or broker.
+- Visitors can browse listings without an account; sign-in is only required to message or book a visit.
+- Search and filters: sale or rent, property type, city, district, price, number of rooms, and verified listings only.
+- Property page: zoomable photos, video, full details, map, advertiser info and rating, and link sharing.
+- Create a listing:
+  - Required fields change by type (house, apartment, villa, land, shop).
+  - At least 5 photos and up to 3 videos.
+  - Location set via GPS or by tapping the map.
+  - Save as a draft or submit for review.
+- Upload a title deed or power of attorney, and verify identity (NNI number with ID card photo and selfie).
+- Owners set visiting hours and clients book an appointment. The owner accepts, rejects, or proposes another time, then marks it "visited" or "no-show", after which each party rates the other.
+- Real-time in-app chat with image sharing.
+- When a listing is closed, the owner is asked whether the client came through the app, and clients who contacted them are asked whether they bought or rented.
+
+**Database-level protections (cannot be bypassed from the app)**
+- No listing is published without admin approval, and advertisers cannot grant themselves a verification badge or featured status.
+- If the same land registry number is used in another person's listing, both listings are flagged and sent back for review.
+- Phone numbers and WhatsApp links are automatically masked in messages until an appointment is confirmed.
+- A phone number is only shown to both parties after the appointment is confirmed.
+- Booking requires a verified phone number, with a maximum of 5 open appointments per account, to prevent fake bookings.
+- Identity and ownership documents are kept in private storage, visible only to their owner and admins.
+
+**Admin dashboard (web)** at `/admin`
+- Dashboard: pending reviews, duplicate listings, and deals.
+- Listing review: photos, video, details and documents, then a decision: publish, reject with a reason, set the verification level, feature the listing for a period, or archive it.
+- Identity verification, with an alert if the national ID number is already used by another account.
+- **Deals & commissions**: deals the owner says closed outside the app are highlighted in red when there is evidence the client came through the app.
+- Users: change role, suspend account.
+- A public page per listing at `/p/<id>` that shows the cover image when shared on WhatsApp.
+
+---
+
+## Getting started
 
 ### 1) Supabase
-1. أنشئ مشروعاً على [supabase.com](https://supabase.com).
-2. افتح **SQL Editor** وشغّل ملفَي قاعدة البيانات بالترتيب:
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open the **SQL Editor** and run the migrations in order:
    - `supabase/migrations/20261201000000_init.sql`
    - `supabase/migrations/20261201010000_security_hardening.sql`
    - `supabase/migrations/20261201020000_security_round2.sql`
    - `supabase/migrations/20261201030000_security_round3.sql`
 
-   فعّل إضافة **pg_cron** من Database → Extensions قبل الملفين الأخيرين.
+   Enable the **pg_cron** extension from Database → Extensions before running the last two files.
 
-   أو استعمل الـCLI: `supabase db push`.
-3. فعّل الدخول بالهاتف: **Authentication → Providers → Phone**، واربطه بمزوّد رسائل SMS مثل Twilio أو MessageBird أو Vonage. أثناء التجربة تستطيع إضافة أرقام اختبار بكود ثابت من نفس الصفحة بدون إرسال رسائل حقيقية.
-4. أنشئ حساب المدير:
-   - من **Authentication → Users → Add user** أضف بريداً وكلمة سر.
-   - ثم شغّل في SQL Editor:
+   Or use the CLI: `supabase db push`.
+3. Enable phone sign-in: **Authentication → Providers → Phone**, and connect an SMS provider such as Twilio, MessageBird or Vonage. During testing you can add test numbers with a fixed code on the same page, without sending real SMS.
+4. Create the admin account:
+   - In **Authentication → Users → Add user**, add an email and password.
+   - Then run in the SQL Editor:
      ```sql
-     update public.profiles set role = 'admin', full_name = 'المدير' where id = (select id from auth.users where email = 'you@example.com');
+     update public.profiles set role = 'admin', full_name = 'Admin' where id = (select id from auth.users where email = 'you@example.com');
      ```
 
-### 2) تطبيق الهاتف
+### 2) Mobile app
 ```bash
-pnpm install                      # من جذر المشروع
+pnpm install                      # from the repo root
 cd apps/mobile
-cp .env.example .env              # ضع رابط Supabase والمفتاح العام (anon key)
-npx expo start                    # امسح الكود بتطبيق Expo Go على هاتفك
+cp .env.example .env              # set the Supabase URL and public anon key
+npx expo start                    # scan the QR code with Expo Go on your phone
 ```
-- للخرائط على أندرويد في النسخة النهائية: ضع مفتاح Google Maps في `app.json` مكان `YOUR_GOOGLE_MAPS_ANDROID_KEY`.
-- لبناء ملف التطبيق للمتجر: `npx eas build -p android`.
+- For maps on Android in production builds, put your Google Maps key in `app.json` in place of `YOUR_GOOGLE_MAPS_ANDROID_KEY`.
+- To build the app for the store: `npx eas build -p android`.
 
-### 3) لوحة الإدارة والموقع
+### 3) Admin dashboard and website
 ```bash
 cd apps/web
-cp .env.example .env.local        # نفس رابط ومفتاح Supabase
-pnpm dev                          # ثم افتح http://localhost:3000/admin
+cp .env.example .env.local        # same Supabase URL and key
+pnpm dev                          # then open http://localhost:3000/admin
 ```
-يمكن نشرها على Vercel مجاناً في البداية.
+It can be deployed to Vercel for free to start with.
 
 ---
 
-## المرحلة الثانية (المقترحة)
-1. **الدفع المحلي** عبر بنكيلي أو مصرفي أو السداد، ويُستعمل في:
-   - اشتراكات السماسرة.
-   - تمييز الإعلانات.
-   - رسوم الزيارة الميدانية.
-   - العربون المحجوز (Escrow).
-2. **الإشعارات الفورية (Push):** موعد جديد، رسالة جديدة، قبول الإعلان. جدول `push_tokens` جاهز لحفظ رموز الإشعارات بشكل خاص.
-3. **باقات السماسرة:** عدد إعلانات مجانية، وما بعده باشتراك.
-4. **الرسائل الصوتية** في المحادثة، و**اللغة الفرنسية**.
-5. **لوحة ويب للوكالات الكبيرة.**
-6. **إدارة الكراء الشهري:** تحصيل الإيجار عبر التطبيق مقابل نسبة.
+## Phase 2 (proposed)
+1. **Local payments** via Bankily, Masrvi or Sedad, used for:
+   - Broker subscriptions.
+   - Featured listings.
+   - On-site inspection fees.
+   - Escrow deposits.
+2. **Push notifications:** new appointment, new message, listing approved. The `push_tokens` table is already in place to store notification tokens privately.
+3. **Broker plans:** a number of free listings, with a subscription beyond that.
+4. **Voice messages** in chat, and **French language** support.
+5. **Web dashboard for large agencies.**
+6. **Monthly rental management:** rent collection through the app for a percentage fee.
 
-## الأمان
-راجع ملف **`SECURITY.md`**: فيه نتائج اختبار الاختراق، والإعدادات التي يجب تفعيلها في Supabase قبل الإطلاق.
+## Security
+See **`SECURITY.md`** for penetration test results and the Supabase settings that must be enabled before launch.
 
-لإعادة تشغيل اختبارات الاختراق: `bash supabase/tests/run.sh`
+To re-run the penetration tests: `bash supabase/tests/run.sh`
 
-> ⚠️ نص الشروط واتفاقية العمولة في `apps/mobile/src/app/terms.tsx` مبدئي، ويجب أن يراجعه محامٍ أو موثق في موريتانيا قبل الإطلاق.
+> ⚠️ The terms of service and commission agreement in `apps/mobile/src/app/terms.tsx` are a draft and must be reviewed by a lawyer or notary in Mauritania before launch.
